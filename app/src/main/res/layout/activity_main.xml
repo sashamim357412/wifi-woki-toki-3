@@ -1,0 +1,56 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp" android:background="#090D16">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp" android:background="#111827">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/tvNetworkInfo" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="Group: #Public  |  Members: 1"
+                android:textColor="#F9FAFB" android:textStyle="bold" android:textSize="15sp"
+                android:clickable="true" android:focusable="true"/>
+            <ImageButton android:id="@+id/btnDeleteGroup" android:layout_width="36dp"
+                android:layout_height="36dp" android:src="@android:drawable/ic_menu_delete"
+                android:contentDescription="Delete group" android:background="@android:color/transparent"
+                app:tint="#EF4444" android:visibility="gone"/>
+        </LinearLayout>
+        <TextView android:id="@+id/tvStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="5dp"
+            android:text="Starting local Wi-Fi &amp; Mesh discovery..." android:textColor="#34D399" android:textSize="12sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="8dp">
+        <Button android:id="@+id/btnScanGroups" android:layout_width="0dp" android:layout_height="44dp"
+            android:layout_weight="1" android:paddingHorizontal="2dp" android:text="SCAN" android:textSize="11sp"/>
+        <Button android:id="@+id/btnCreateGroup" android:layout_width="0dp" android:layout_height="44dp"
+            android:layout_weight="1" android:paddingHorizontal="2dp" android:text="GROUP" android:textSize="11sp"/>
+        <Button android:id="@+id/btnSetCallsign" android:layout_width="0dp" android:layout_height="44dp"
+            android:layout_weight="1" android:paddingHorizontal="2dp" android:text="NAME" android:textSize="11sp"/>
+        <Button android:id="@+id/btnBgPtt" android:layout_width="0dp" android:layout_height="44dp"
+            android:layout_weight="1" android:paddingHorizontal="2dp" android:text="BG PTT" android:textSize="11sp"/>
+        <Button android:id="@+id/btnRestore" android:layout_width="0dp" android:layout_height="44dp"
+            android:layout_weight="1" android:paddingHorizontal="2dp" android:text="RESTORE" android:textSize="11sp"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvMessages"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:layout_marginTop="8dp"
+        android:padding="4dp" android:clipToPadding="false"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/btnSendImage" android:layout_width="48dp" android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_gallery" android:contentDescription="Choose image"
+            android:background="#1F2937" app:tint="#FFFFFF"/>
+        <EditText android:id="@+id/etMessage" android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_weight="1" android:layout_marginHorizontal="6dp" android:paddingHorizontal="10dp"
+            android:hint="Write a message..." android:textColor="#FFFFFF" android:textColorHint="#9CA3AF"
+            android:background="#1F2937" android:maxLines="3"/>
+        <Button android:id="@+id/btnSendText" android:layout_width="wrap_content"
+            android:layout_height="48dp" android:text="SEND"/>
+    </LinearLayout>
+    <Button android:id="@+id/btnPtt" android:layout_width="match_parent"
+        android:layout_height="68dp" android:layout_marginTop="8dp"
+        android:background="@drawable/ptt_button_idle" android:text="HOLD TO TALK / VOL+"
+        android:textColor="#FFFFFF" android:textStyle="bold"/>
+</LinearLayout>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Hotspot Walkie-Talkie 2.0</string>
+    <string name="accessibility_service_description">Allows holding the Volume Up button to transmit voice (Push-to-Talk) even when the app is in the background or the screen is off.</string>
+</resources>

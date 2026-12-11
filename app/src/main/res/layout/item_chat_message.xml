@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="9dp" android:layout_marginBottom="6dp"
+    android:background="#111827">
+    <TextView android:id="@+id/tvSenderHeader" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textColor="#38BDF8" android:textSize="11sp"
+        android:textStyle="bold"/>
+    <TextView android:id="@+id/tvMessageBody" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="3dp"
+        android:textColor="#F3F4F6" android:textSize="14sp"/>
+    <ImageView android:id="@+id/ivMessageImage" android:layout_width="220dp"
+        android:layout_height="160dp" android:layout_marginTop="6dp"
+        android:scaleType="centerCrop" android:visibility="gone"/>
+</LinearLayout>
