@@ -2,9 +2,9 @@ name: Android APK Build
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
   workflow_dispatch:
 
 permissions:
@@ -13,20 +13,34 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+
       - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
+
       - name: Build debug APK
-        run: gradle --no-daemon assembleDebug --stacktrace
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            echo "Build attempt $attempt"
+            if gradle --no-daemon --max-workers=2 assembleDebug --stacktrace; then
+              exit 0
+            fi
+            sleep 30
+          done
+          exit 1
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
